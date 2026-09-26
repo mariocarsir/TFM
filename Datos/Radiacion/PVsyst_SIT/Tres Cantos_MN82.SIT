@@ -1,0 +1,28 @@
+﻿PVObject_=pvSite
+  Comment=Tres Cantos;Spain;Europe;
+  Version=8.0.19
+  Flags=$0006283F
+  NomF=Tres Cantos_MN82.SIT
+  Site=Tres Cantos
+  Country=Spain
+  Region=Europe
+  Source=Meteonorm 8.2 (2001-2020), Sat=28%
+  SourceType=Meteonorm82DLL
+  Latitude=40.5982
+  Longitude=-3.7173
+  Altitude=741
+  TimeZone=1.0
+  HLeg=True
+  UnitsDisp=kWh_m2_m
+  Albedo=0.20
+  DateBeg=01/01/80 00:00
+  DateEnd=31/12/80 23:00
+  GlobalH=63.5,84.5,133.7,167.2,205.5,225.6,241.2,211.7,157.2,108.3,68.7,56.6,1723.9,
+  DiffuseH=27.6,34.9,48.0,57.1,64.2,62.7,55.9,52.7,45.6,38.1,27.3,23.5,537.5,
+  TAmb=5.78,6.96,10.54,12.98,17.92,23.62,27.05,26.53,21.43,15.99,9.35,6.41,15.43,
+  WindVel=2.69,3.19,3.50,3.39,3.00,3.00,3.10,2.90,2.61,2.50,2.80,2.39,2.92,
+  Linke=2.467,2.596,2.959,3.007,3.123,3.118,2.887,2.967,2.898,2.810,2.583,2.483,2.826,
+  RelHum=0.684,0.618,0.545,0.546,0.480,0.390,0.328,0.363,0.443,0.551,0.672,0.697,0.526,
+  Extraterr=128.0,159.3,235.6,288.4,340.9,347.9,350.7,315.8,252.1,197.9,137.5,115.6,2869.5,
+  YrToYrVar=4.417
+End of PVObject pvSite

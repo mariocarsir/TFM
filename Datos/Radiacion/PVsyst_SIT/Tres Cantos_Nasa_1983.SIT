@@ -1,0 +1,25 @@
+﻿PVObject_=pvSite
+  Comment=Tres Cantos;Spain;Europe;
+  Version=8.0.19
+  Flags=$2837
+  NomF=Tres Cantos_Nasa_1983.SIT
+  Site=Tres Cantos
+  Country=Spain
+  Region=Europe
+  Source=NASA-SSE satellite data 1983-2005
+  SourceType=NASA
+  Latitude=40.5982
+  Longitude=-3.7173
+  Altitude=741
+  TimeZone=1.0
+  HLeg=True
+  UnitsDisp=kWh_m2_m
+  Albedo=0.20
+  DateBeg=01/01/83 00:00
+  DateEnd=31/12/83 23:00
+  GlobalH=62.9,82.9,133.0,153.3,184.5,212.7,223.2,196.5,146.1,97.0,63.9,52.7,0.0,
+  DiffuseH=23.3,28.6,42.2,56.1,68.2,63.3,59.8,53.0,43.8,36.3,25.2,21.4,0.0,
+  TAmb=2.38,3.96,7.93,10.71,15.79,21.61,24.78,24.02,19.27,13.28,7.12,3.62,0.00,
+  Extraterr=128.0,159.3,235.6,288.4,340.9,347.9,350.7,315.8,252.1,197.9,137.5,115.6,2869.5,
+  YrToYrVar=4.417
+End of PVObject pvSite
