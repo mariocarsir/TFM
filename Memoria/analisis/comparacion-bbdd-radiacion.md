@@ -308,10 +308,14 @@ que la del TMY de PVGIS.
 - **Simulaciones de cada variante (P50 de referencia):** `Tres Cantos_PVGIS_API_TMY.SIT` /
   `.MET` (ya existe en `C:\Users\Usuario\PVsyst8.1_Data\`). Para la **V3**, crear un segundo sitio
   PVGIS en las coordenadas de la parcela.
-- **Sitio mal cargado en el proyecto — CRÍTICO:** `TFM_DataCenter.PRJ` sigue apuntando a
-  `Carrasqueira_MN82.SIT` / `Carrasqueira_MN82_SYN.MET` (Meteonorm, Portugal). Hay que
-  cambiarlo al sitio de Tres Cantos **antes de cualquier simulación** (`guia-diseno-pvsyst.md`, §2).
-  Cualquier resultado sacado con Carrasqueira no vale.
+- **Sitio del proyecto — corregido por Mario el 26/09/2026** (comprobado el 16/10/2026 leyendo
+  los ficheros): `TFM_DataCenter.PRJ` y la variante **VC4 (V1)** usan
+  `Ronda Europa, 5, Tres Cantos_PVGIS_API_TMY.SIT` / `.MET` (PVGIS TMY 5.3, 40,5982 / −3,7172,
+  741 m; GHI 1.785,8, difusa 558,4, T 14,23 °C: pasa el checkpoint 1). **Queda la VC5 (V2)**,
+  guardada el 15/09, que sigue con `Carrasqueira_MN82` (Portugal): al abrirla, reasignarle el
+  `.MET` de Tres Cantos antes de simular.
+- El proyecto tiene `DesignTempMin = −10 °C` (dato del trabajo previo): revisar tras la consulta
+  de AEMET (§7.3).
 - Horizonte lejano: PVGIS da una altura media de **1,44°** (máx. 3,1° a 150°), coherente con el
   1,5° del trabajo previo (`pvgis53_horizonte.json`).
 
@@ -390,7 +394,7 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 
 | # | Pendiente | Quién | Bloquea |
 | --- | --- | --- | --- |
-| 1 | **Cambiar el sitio del proyecto** de Carrasqueira (Portugal) a Tres Cantos PVGIS TMY | Mario en PVsyst | Todas las simulaciones |
+| 1 | ~~Cambiar el sitio del proyecto~~ **Hecho el 26/09** en el proyecto y en VC4 (V1). Falta reasignar el meteo de la **VC5 (V2)**, que sigue con Carrasqueira | Mario en PVsyst | Simulación de V2 |
 | 2 | Importar **NASA POWER** en PVsyst y sacar el histograma de `Compare weather data` para la figura de la memoria | Mario en PVsyst | Figura del apartado (formato Arcas) |
 | 3 | Decidir P90: opción (a) TMY + CV 2,44 % o (b) simulación multianual 2005-2023; y qué incertidumbre de la base se suma | Mario + tutor | Cap. 6 (P50/P90) y cap. 7 (batería) |
 | 4 | Consultar **AEMET** (estación más cercana, serie hasta 2025) para Tmín/Tmáx diurnas; revisar la fecha del 40,0 °C (12/04/1987) | Mario / `investigador-cientifico` | Fase 5 (strings), aunque no cambia el n.º de módulos |
