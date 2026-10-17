@@ -100,15 +100,15 @@ contraste** porque es la que usaron Arcas y el trabajo previo, y Mario ya la tie
 | Característica | **Meteonorm 8.2** | **PVGIS 5.3 (SARAH-3)** | **NASA POWER** |
 | --- | --- | --- | --- |
 | Organismo | Meteotest (Suiza), privado | JRC — Comisión Europea | NASA Langley Research Center |
-| **Período de registro (años con medidas)** | Radiación **2001-2020** (20 años), periodo «contemporáneo»; T, viento, etc. 2000-2019 [F1, F2]. El `.SIT` de PVsyst lo confirma: «Meteonorm 8.2 (2001-2020)» | **2005-2023** (19 años) [F4]; la API lo devuelve como `year_min 2005 / year_max 2023` | Radiación **desde 2001** hasta casi tiempo real; la climatología que importa PVsyst es **2001-2020** (20 años) [F8, F10]. Aquí se ha descargado la serie 2001-2024 |
+| **Período de registro (años con medidas)** | Radiación **2001-2020** (20 años) según el `.SIT` de PVsyst («Meteonorm 8.2 (2001-2020)»). El manual de teoría [F1] **no declara ese periodo**: solo da el de las imágenes de satélite (**2008-2020** para Meteosat, §7.2.2) y el de validación de T y viento (2000-2019, tabla 7.2.4) | **2005-2023** (19 años) [F4]; la API lo devuelve como `year_min 2005 / year_max 2023` | Radiación **desde 2001** hasta casi tiempo real; la climatología que importa PVsyst es **2001-2020** (20 años) [F8, F10]. Aquí se ha descargado la serie 2001-2024 |
 | **Fuente de datos** | Estaciones en tierra (GEBA y redes nacionales) interpoladas + satélite. PVsyst indica **«Sat = 28 %»** para Tres Cantos (fracción de satélite en la interpolación; interpretación **no verificada** en la documentación de PVsyst) [F1, SIT] | **Satélite** geoestacionario Meteosat (CM SAF / EUMETSAT, SARAH-3); T, viento y humedad de reanálisis **ERA5** [F4, F5] | **Satélite** (CERES SYN1deg) para la radiación; **reanálisis MERRA-2** para la meteorología [F8] |
 | **Cobertura espacial** | Global, cualquier punto (interpolación) | Europa, África, gran parte de Asia; costas hasta 25 km [F4] | Global |
 | **Resolución espacial** | Puntual por interpolación. En Europa, satélite pesa si no hay estación a menos de 10 km y sustituye a tierra si no la hay a menos de 50 km [F1] | **0,05° × 0,05°** (≈ 5,6 × 4,2 km a 40,6° N) [F5] | Radiación **1° × 1°** (≈ 111 × 84 km); meteorología 0,5° × 0,625° [F8]. La ayuda de PVsyst habla de 0,5° × 0,5° [F10]: **discrepancia**, manda la documentación de NASA |
 | **Resolución temporal (dato de origen)** | **Mensual**. PVsyst genera la serie horaria de forma **sintética** (modelo estocástico de Collares-Pereira, matrices de Markov) [F11] | **Horaria real** (TMY y series anuales hora a hora). SARAH-3 nativo: 30 min [F5] | Horaria, diaria y mensual en la API; **PVsyst solo importa medias mensuales** y genera las horas de forma sintética [F10] |
 | **Variables** | GHI, difusa, T, viento, HR, turbidez de Linke (mensuales en PVsyst) [SIT] | GHI, DNI, difusa, T, HR, viento (velocidad y dirección), IR, presión — horarias [F6] | GHI, difusa, T, T máx/mín, viento, HR… PVsyst **desaconseja usar su viento** para la temperatura de módulo [F10] |
-| **Método de generación** | Interpolación espacial 3D por distancia inversa + fusión con satélite (tipo Heliosat) + generador estocástico horario [F1, F2] | Algoritmo SARAH-3 sobre imágenes Meteosat; TMY por **ISO 15927-4** [F5, F6] | Flujos radiativos CERES corregidos; medias de celda de 1° [F8] |
+| **Método de generación** | Interpolación espacial 3D por distancia inversa + fusión con satélite (tipo Heliosat) + generador estocástico a partir de las medias mensuales (matrices de Markov para los días y modelo TAG de Aguiar y Collares-Pereira para las horas) [F1, §7.6.1; F2] | Algoritmo SARAH-3 sobre imágenes Meteosat; TMY por **ISO 15927-4** [F5, F6] | Flujos radiativos CERES corregidos; medias de celda de 1° [F8] |
 | **Control de calidad** | Validación cruzada de la interpolación; comprobaciones propias de la versión 8 [F1] | Producto climático CM SAF, validado contra estaciones **BSRN** (1994-2024) [F5] | Validado contra **BSRN** (2000-2020) [F9] |
-| **Precisión / incertidumbre publicada** | Validación cruzada de la interpolación de medias **anuales**: MBE 0 %, RMSE 6,8 % (mundo) y **5,9 % (Europa)** [F1, tab. 7.2.4]. Incertidumbre del satélite en Europa: 3-5 %; de la medida en tierra en Europa: 2-4 % [F1, §8.3]. **Valor para Tres Cantos: no verificado** (PVsyst no lo muestra; lo da el software Meteonorm) | SARAH-3 frente a BSRN, **medias mensuales**: sesgo ± 2 W/m², desviación absoluta media ≈ 5 W/m², **RMSE 7 W/m²** [F5] → **≈ 3,5 %** sobre la GHI media del punto (201 W/m²; cálculo propio) | CERES SYN1deg frente a BSRN, **medias mensuales**, todas las estaciones: sesgo **0,03 %**, **RMSE 5,7 %**; entre ±60° de latitud: −0,03 % / **4,7 %**. Diarias: 0,3 % / 13,5 % [F9] |
+| **Precisión / incertidumbre publicada** | Validación cruzada de la interpolación de medias **anuales**: MBE 0 %, RMSE 6,8 % (mundo) y **5,9 % (Europa; la tabla no tiene fila de España)** [F1, tab. 7.2.4]. Incertidumbre del satélite en Europa: 3-5 %; de la medida en tierra en Europa: 2-4 % [F1, §8.3]. **Valor para Tres Cantos: no verificado** (PVsyst no lo muestra; lo da el software Meteonorm) | SARAH-3 frente a BSRN, **medias mensuales**: sesgo ± 2 W/m², desviación absoluta media ≈ 5 W/m², **RMSE 7 W/m²** [F5] → **≈ 3,5 %** sobre la GHI media del punto (201 W/m²; cálculo propio) | CERES SYN1deg frente a BSRN, **medias mensuales**, todas las estaciones: sesgo **0,03 %**, **RMSE 5,7 %**; entre ±60° de latitud: −0,03 % / **4,7 %**. Diarias: 0,3 % / 13,5 % [F9] |
 | **Variabilidad interanual disponible** | No en PVsyst: solo la media mensual (el `.SIT` trae `YrToYrVar = 4,417 %`, sin origen documentado; **no verificado**) | **Sí: 19 años reales** hora a hora (API `seriescalc` y `MRcalc`; PVsyst importa un `.MET` por año) [F7, F11] | Sí: serie mensual 2001-2024 por la API (no desde PVsyst) |
 | **¿Año Meteorológico Tipo?** | No es un TMY en sentido ISO: es un **año medio sintético** generado a partir de medias mensuales [F2] | **Sí, TMY ISO 15927-4**: meses reales elegidos de años distintos (tabla §5.2) [F6] | **No** desde PVsyst (medias mensuales + generación sintética) |
 | **Disponibilidad / licencia** | **Licencia de pago** (incluida en la licencia de PVsyst para uso dentro del programa) | **Libre**, API pública sin registro | **Libre**, API pública sin registro |
@@ -321,21 +321,46 @@ que la del TMY de PVGIS.
 
 ### 7.2 P50/P90 y el sesgo del TMY
 
-Dos opciones, a decidir por Mario con el tutor:
+**Qué dicen las fuentes consultadas el 17/10/2026:**
 
-- **(a) Mínima.** Simular con el TMY y declarar su +1,3 % sobre la media 2005-2023. Para el P90
-  en PVsyst, la variabilidad climática es la de SARAH-3: **CV = 2,44 %**. Arcas usó en PVsyst una
-  «variabilidad global» del 4,4 % (meteo + sistema); el `YrToYrVar` de los `.SIT` de Mario es
-  4,417 %. **Hipótesis a confirmar:** qué incertidumbre de la propia base se suma (SARAH-3:
-  RMSE mensual ≈ 3,5 %) y cómo se combina con la del sistema. Solo con la variabilidad
-  interanual, P90 de un año de GHI = 1.763,5 · (1 − 1,282 · 0,0244) = **1.708,3 kWh/m²** (cálculo
-  propio).
-- **(b) Recomendada para la variante final y para la batería.** Importar en PVsyst la **serie
-  completa 2005-2023** de PVGIS (un `.MET` por año; tutorial v8, §2.1) y simular los 19 años.
-  Da el P50 y el P90 **empíricos** y, sobre todo, los años y los inviernos flojos reales para el
-  modelo de batería en Excel: el año más desfavorable (2008) debería ser un caso de estudio del
-  capítulo 7. Coordinar con `analista-economico`: el Excel horario puede alimentarse
-  directamente con `seriescalc` de PVGIS en la inclinación de cada variante.
+- **Manual de PVsyst 8.1, §6.4 (pp. 46-47)** [F11b]: la herramienta P50-P90 supone una
+  distribución normal de las producciones anuales. Si hay series multianuales de 15 a 25 años,
+  hay que calcular el RMS de la GlobInc anual con `Databases` → `Compare Weather Data`
+  (opción «Histo and Probabilities») sobre los `.MET` de cada año. Un TMY o unas medias
+  mensuales dan el **P50** (media de la gaussiana). Las incertidumbres adicionales deben ser
+  **«variabilidad aleatoria de año en año, no incertidumbre absoluta»**. El P90 solo vale con
+  valores **anuales**.
+- **Manual de buenas prácticas, 4.ª ed. 2024, §11.3** [F12]: un proyecto grande no debe
+  diseñarse ni financiarse solo con un TMY (no es base apropiada para la probabilidad de
+  excedencia). Con 10 años o más (mejor más de 20) recomienda el método de la distribución
+  acumulada y, como alternativa preferible, **simular la serie multianual completa y leer el
+  P90 en la salida**, que no depende del método de TMY.
+- **Arcas (informe PVsyst de su Anexo 4, p. 68 impresa):** variabilidad interanual del
+  Meteonorm 8.1 = **4,0 %**; incertidumbres del sistema 1,0 % (módulo) + 0,5 % (inversor) +
+  1,0 % (suciedad y mismatch) + 1,0 % (degradación); suma cuadrática = **4,4 %** (el 4,4 % es
+  la variabilidad *global*, no la climática). P90 = 2.106 MWh sobre P50 = 2.233 (0,943).
+
+**Recomendación (corrige la versión del 26/09):**
+
+1. **Iterar el diseño con el TMY** de PVGIS (rápido, una simulación por variante).
+2. **Para las cifras definitivas del TFM, método de PVsyst con σ medida:** σ climática = RMS
+   de los 19 años (**2,44 % en GHI horizontal**; PVsyst dará la suya sobre GlobInc, algo
+   distinta) + las incertidumbres aleatorias del sistema (las de Arcas son un punto de
+   partida a confirmar). Con esos valores σ global ≈ **3,03 %** y P90 ≈ **96,1 %** del P50
+   (cálculo propio; con la σ climática de Arcas saldría 94,4 %).
+3. **Para la batería y el 80 % renovable, simular los 19 años** (un `.MET` por año) y usar
+   2008 (el año más flojo, 1.688 kWh/m² de GHI) como caso de estudio del capítulo 7. Es el
+   método que recomienda el manual de buenas prácticas y no supone normalidad.
+4. **Se retira la propuesta de sumar «≈ 3,5 %» de incertidumbre de la base de datos:** es una
+   incertidumbre absoluta (sesgo posible), y PVsyst pide solo variabilidad aleatoria interanual.
+   Se declara aparte, como incertidumbre sistemática de la fuente.
+5. **P50 real.** El TMY queda un **+1,3 % por encima** de la media 2005-2023 (1.785,8 frente a
+   1.763,5 kWh/m²). Si el P50 de las cifras definitivas sale de la serie completa, ese sesgo
+   desaparece.
+
+**A comprobar en PVsyst:** el `.SIT` de PVGIS no trae el campo `YrToYrVar` (el de Meteonorm sí:
+4,417 %), así que hay que ver al abrir la herramienta P50-P90 si PVsyst deja introducir la σ a
+mano. Además, con 19 años se queda justo por debajo de los «más de 20» que prefiere el manual.
 
 ### 7.3 Temperaturas extremas para el cálculo de strings
 
@@ -396,10 +421,10 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 | --- | --- | --- | --- |
 | 1 | ~~Cambiar el sitio del proyecto~~ **Hecho el 26/09** en el proyecto y en VC4 (V1). Falta reasignar el meteo de la **VC5 (V2)**, que sigue con Carrasqueira | Mario en PVsyst | Simulación de V2 |
 | 2 | Importar **NASA POWER** en PVsyst y sacar el histograma de `Compare weather data` para la figura de la memoria | Mario en PVsyst | Figura del apartado (formato Arcas) |
-| 3 | Decidir P90: opción (a) TMY + CV 2,44 % o (b) simulación multianual 2005-2023; y qué incertidumbre de la base se suma | Mario + tutor | Cap. 6 (P50/P90) y cap. 7 (batería) |
-| 4 | Consultar **AEMET** (estación más cercana, serie hasta 2025) para Tmín/Tmáx diurnas; revisar la fecha del 40,0 °C (12/04/1987) | Mario / `investigador-cientifico` | Fase 5 (strings), aunque no cambia el n.º de módulos |
-| 5 | Crear el **sitio PVGIS de la V3** en las coordenadas de la parcela | Mario en PVsyst | Simulación de V3 |
-| 6 | Dar de alta como **fuentes citables** (vía `bibliotecario-pdf`): Pfeifroth et al. 2024 (SARAH-3, ESSD), manual de teoría de Meteonorm 8.2, documentación de NASA POWER, Huld et al. 2018 (TMY PVGIS), NREL/TP-5D00-63112 | `bibliotecario-pdf` | Redacción del apartado (regla 10) |
+| 3 | Acordar con el tutor el método del P90 (recomendación en §7.2: PVsyst con la σ de los 19 años + simulación multianual para la batería) y comprobar en PVsyst si la herramienta P50-P90 deja introducir la σ con un sitio PVGIS | Mario + tutor | Cap. 6 (P50/P90) y cap. 7 (batería) |
+| 4 | Consultar **AEMET** (observatorios cercanos del mapa de valores extremos absolutos: la tabla se carga con JavaScript y no se puede leer automáticamente; hacen falta capturas de Mario) para Tmín/Tmáx; revisar la fecha del 40,0 °C (12/04/1987) | Mario (capturas) + `investigador-cientifico` | Fase 5 (strings), aunque no cambia el n.º de módulos |
+| 5 | **V3, aplazado hasta fijar el layout:** crear la variante, el sitio PVGIS, la escena 3D y el sombreado. Las coordenadas del sitio serán las del centroide del layout final: las de `pvgis53_sarah3_MRcalc_V3_Layout1.json` (40,6224 / −3,7476, 729 m) son **provisionales**. Sí se puede avanzar ya con la elección de módulo e inversor | Mario en PVsyst | Simulación de V3 |
+| 6 | Dar de alta como **fuentes citables** (vía `bibliotecario-pdf`): Pfeifroth et al. 2024 (SARAH-3, ESSD), manual de teoría de Meteonorm 8.2 (ya en `Consulta/`), documentación de NASA POWER, Huld et al. 2018 (TMY PVGIS), manual de buenas prácticas **4.ª ed. 2024** (no la de 2015). Destino a decidir por Mario | `bibliotecario-pdf` | Redacción del apartado (regla 10) |
 | 7 | Incertidumbre de Meteonorm **para Tres Cantos** (la muestra el software Meteonorm, no PVsyst) | Solo si se quiere completar la fila | Nada crítico |
 | 8 | Origen de «Sat = 28 %» y de `YrToYrVar = 4,417 %` en la documentación de PVsyst | `piloto-pvsyst` | Nada crítico |
 
@@ -410,7 +435,7 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 **Criterios y formato**
 - M. Arcas, TFM (2024), apartado 3.4 — `Documentacion de apoyo/Ejemplos TFM/TFM_M_A.pdf`; resumen en `conocimiento fotovoltaico/Referencia/autoconsumo-industrial-san-martin-pyl.md`
 - J. Amador, *GUIA_PLANTILLA Estudio Autoconsumo FV ERMA20.pptx*, diap. 8-9 — `Documentacion de apoyo/Trabajo Autoconsumo CPD/`
-- NREL/TP-5D00-63112 (2015), citado por la diap. 8 (no consultado directamente)
+- La diap. 8 cita el manual NREL/TP-5D00-63112 (2015). Está superado por la 2.ª edición (2017), la 3.ª (2021) y la **4.ª (IEA-PVPS T16-6:2024, 09/2024)**; esta última se ha consultado completa el 17/10/2026 [F12]
 
 **Documentación técnica de las bases**
 - [F1] Meteotest, *Meteonorm Handbook part II: Theory, v8.2* (07/2023), §7.2 y §8.3 — <https://mn8.meteonorm.com/assets/downloads/mn82_theory.pdf>
@@ -423,6 +448,9 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 - [F9] NASA POWER, *Solar validation* — <https://power.larc.nasa.gov/docs/methodology/energy-fluxes/solar-validation/>
 - [F10] PVsyst, ayuda en línea: *NASA-POWER satellite data* y *Importing data from NASA-POWER* — <https://www.pvsyst.com/help/meteo-database/import-meteo-data/nasa-satellite-data/index.html>; *Known format import* — <https://www.pvsyst.com/help/meteo-database/import-meteo-data/index.html>
 - [F11] PVsyst SA, *Tutorial v8: Meteorological data handling* — `conocimiento fotovoltaico/Manuales PVsyst/pvsyst-tutorial-v8-meteorological-data-en.pdf` (pp. 3-4, 8-11, 16-18)
+- [F11b] PVsyst SA, *Grid Connected Systems – User's manual v8.1*, §6.4 «P50 - P90 Estimation» (pp. 46-47) — `conocimiento fotovoltaico/Manuales PVsyst/pvsyst-tutorial-v8-1-grid-connected-en.pdf`
+- [F12] M. Sengupta et al. (eds.), *Best Practices Handbook for the Collection and Use of Solar Resource Data for Solar Energy Applications, Fourth Edition*, IEA-PVPS T16-6:2024 (09/2024, 516 págs.) — <https://iea-pvps.org/key-topics/best-practices-handbook-for-the-collection-and-use-of-solar-resource-data-for-solar-energy-applications-fourth-edition/> (§8.3-8.4 TMY y selección de datasets; §11.3 P50/P90)
+- Aviso: `pvgis.com` (enlace dejado en `Consulta/`) **no es el sitio del JRC**: no lo menciona, vende suscripciones y describe PVGIS con SARAH-2 y 2005-2020, no con SARAH-3 y 2005-2023. La documentación oficial está en `joint-research-centre.ec.europa.eu` (manual de PVGIS 5).
 
 **Datos (descargados el 26/09/2026, en `Datos/Radiacion/`)**
 - `PVsyst_SIT/Tres Cantos_MN82.SIT`, `Tres Cantos_Nasa_1983.SIT`, `Tres Cantos_PVGIS_API_TMY.SIT` — copiados de `C:\Users\Usuario\PVsyst8.1_Data\Sites\` (PVsyst 8.0.19, 30/12/2025)
