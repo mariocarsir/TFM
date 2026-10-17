@@ -311,9 +311,13 @@ que la del TMY de PVGIS.
 - **Sitio del proyecto — corregido por Mario el 26/09/2026** (comprobado el 16/10/2026 leyendo
   los ficheros): `TFM_DataCenter.PRJ` y la variante **VC4 (V1)** usan
   `Ronda Europa, 5, Tres Cantos_PVGIS_API_TMY.SIT` / `.MET` (PVGIS TMY 5.3, 40,5982 / −3,7172,
-  741 m; GHI 1.785,8, difusa 558,4, T 14,23 °C: pasa el checkpoint 1). **Queda la VC5 (V2)**,
-  guardada el 15/09, que sigue con `Carrasqueira_MN82` (Portugal): al abrirla, reasignarle el
-  `.MET` de Tres Cantos antes de simular.
+  741 m; GHI 1.785,8, difusa 558,4, T 14,23 °C: pasa el checkpoint 1). La **VC5 (V2)**, guardada
+  el 15/09 y **nunca simulada** (`VersionSimul = 0.0.0`), conserva en sus bloques `SiteSimul` /
+  `MeteoSimul` la referencia a `Carrasqueira_MN82`: es la copia del meteo que tenía al guardarse,
+  no una configuración propia. El meteo se define a nivel de proyecto (que ya es Tres Cantos),
+  así que **previsiblemente la V2 simulará con Tres Cantos**. Comprobación: al abrir la V2,
+  ver en el panel del proyecto que el meteo es el de Tres Cantos y volver a guardarla; en el
+  informe de la primera simulación, comprobar la cabecera de datos meteorológicos.
 - El proyecto tiene `DesignTempMin = −10 °C` (dato del trabajo previo): revisar tras la consulta
   de AEMET (§7.3).
 - Horizonte lejano: PVGIS da una altura media de **1,44°** (máx. 3,1° a 150°), coherente con el
@@ -358,9 +362,15 @@ que la del TMY de PVGIS.
    1.763,5 kWh/m²). Si el P50 de las cifras definitivas sale de la serie completa, ese sesgo
    desaparece.
 
-**A comprobar en PVsyst:** el `.SIT` de PVGIS no trae el campo `YrToYrVar` (el de Meteonorm sí:
-4,417 %), así que hay que ver al abrir la herramienta P50-P90 si PVsyst deja introducir la σ a
-mano. Además, con 19 años se queda justo por debajo de los «más de 20» que prefiere el manual.
+**¿Se puede introducir la σ a mano? Sí** (ayuda en línea de PVsyst, comprobado el 17/10/2026
+[F13]). La herramienta está en `Energy Management` → pestaña «P50-P90 estimation». La
+variabilidad se toma sola de Meteonorm o de un TMY que la incluya; si no (es el caso del `.SIT`
+de PVGIS, que no trae `YrToYrVar`), PVsyst propone una por defecto, y el usuario puede calcularla
+con una serie de ficheros meteo y **«overwrite the default suggestion»**. El valor por defecto de
+PVsyst 8.1.5 sale de un modelo lineal ajustado a medidas GEBA: 5,1 % a 900 kWh/m² y **3,5 % a
+1.700 kWh/m²**; hasta 8.1.4 era el modelo de Ineichen (2,5 % por encima de 1.700). Hay que
+sustituirlo por el 2,44 % medido. Además, con 19 años se queda justo por debajo de los «más de 20»
+que prefiere el manual de buenas prácticas.
 
 ### 7.3 Temperaturas extremas para el cálculo de strings
 
@@ -419,12 +429,12 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 
 | # | Pendiente | Quién | Bloquea |
 | --- | --- | --- | --- |
-| 1 | ~~Cambiar el sitio del proyecto~~ **Hecho el 26/09** en el proyecto y en VC4 (V1). Falta reasignar el meteo de la **VC5 (V2)**, que sigue con Carrasqueira | Mario en PVsyst | Simulación de V2 |
+| 1 | ~~Cambiar el sitio del proyecto~~ **Hecho el 26/09** en el proyecto y en VC4 (V1). La **VC5 (V2)** guarda una referencia antigua a Carrasqueira porque no se ha simulado nunca; comprobar al abrirla que usa el meteo del proyecto (§7.1) | Mario en PVsyst | Nada (comprobación) |
 | 2 | Importar **NASA POWER** en PVsyst y sacar el histograma de `Compare weather data` para la figura de la memoria | Mario en PVsyst | Figura del apartado (formato Arcas) |
-| 3 | Acordar con el tutor el método del P90 (recomendación en §7.2: PVsyst con la σ de los 19 años + simulación multianual para la batería) y comprobar en PVsyst si la herramienta P50-P90 deja introducir la σ con un sitio PVGIS | Mario + tutor | Cap. 6 (P50/P90) y cap. 7 (batería) |
+| 3 | Acordar con el tutor el método del P90 (recomendación en §7.2: PVsyst con la σ de los 19 años + simulación multianual para la batería). La σ sí se puede sobrescribir en PVsyst (§7.2): sustituir el 3,5 % por defecto por el 2,44 % medido | Mario + tutor | Cap. 6 (P50/P90) y cap. 7 (batería) |
 | 4 | Consultar **AEMET** (observatorios cercanos del mapa de valores extremos absolutos: la tabla se carga con JavaScript y no se puede leer automáticamente; hacen falta capturas de Mario) para Tmín/Tmáx; revisar la fecha del 40,0 °C (12/04/1987) | Mario (capturas) + `investigador-cientifico` | Fase 5 (strings), aunque no cambia el n.º de módulos |
 | 5 | **V3, aplazado hasta fijar el layout:** crear la variante, el sitio PVGIS, la escena 3D y el sombreado. Las coordenadas del sitio serán las del centroide del layout final: las de `pvgis53_sarah3_MRcalc_V3_Layout1.json` (40,6224 / −3,7476, 729 m) son **provisionales**. Sí se puede avanzar ya con la elección de módulo e inversor | Mario en PVsyst | Simulación de V3 |
-| 6 | Dar de alta como **fuentes citables** (vía `bibliotecario-pdf`): Pfeifroth et al. 2024 (SARAH-3, ESSD), manual de teoría de Meteonorm 8.2 (ya en `Consulta/`), documentación de NASA POWER, Huld et al. 2018 (TMY PVGIS), manual de buenas prácticas **4.ª ed. 2024** (no la de 2015). Destino a decidir por Mario | `bibliotecario-pdf` | Redacción del apartado (regla 10) |
+| 6 | Dar de alta como **fuentes citables** (vía `bibliotecario-pdf`): Pfeifroth et al. 2024 (SARAH-3, ESSD), Huld et al. 2018 (TMY PVGIS). **Ya guardados en `Bibliografia/Fuentes/` (17/10/2026):** manual de teoría de Meteonorm 8.2, manual de buenas prácticas **4.ª ed. 2024** y cuatro páginas de NASA POWER en PDF (`NASA_POWER/`: metodología, metodología de radiación solar, validación solar y citas; NASA no publica un manual completo) | `bibliotecario-pdf` | Redacción del apartado (regla 10) |
 | 7 | Incertidumbre de Meteonorm **para Tres Cantos** (la muestra el software Meteonorm, no PVsyst) | Solo si se quiere completar la fila | Nada crítico |
 | 8 | Origen de «Sat = 28 %» y de `YrToYrVar = 4,417 %` en la documentación de PVsyst | `piloto-pvsyst` | Nada crítico |
 
@@ -450,7 +460,10 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 - [F11] PVsyst SA, *Tutorial v8: Meteorological data handling* — `conocimiento fotovoltaico/Manuales PVsyst/pvsyst-tutorial-v8-meteorological-data-en.pdf` (pp. 3-4, 8-11, 16-18)
 - [F11b] PVsyst SA, *Grid Connected Systems – User's manual v8.1*, §6.4 «P50 - P90 Estimation» (pp. 46-47) — `conocimiento fotovoltaico/Manuales PVsyst/pvsyst-tutorial-v8-1-grid-connected-en.pdf`
 - [F12] M. Sengupta et al. (eds.), *Best Practices Handbook for the Collection and Use of Solar Resource Data for Solar Energy Applications, Fourth Edition*, IEA-PVPS T16-6:2024 (09/2024, 516 págs.) — <https://iea-pvps.org/key-topics/best-practices-handbook-for-the-collection-and-use-of-solar-resource-data-for-solar-energy-applications-fourth-edition/> (§8.3-8.4 TMY y selección de datasets; §11.3 P50/P90)
-- Aviso: `pvgis.com` (enlace dejado en `Consulta/`) **no es el sitio del JRC**: no lo menciona, vende suscripciones y describe PVGIS con SARAH-2 y 2005-2020, no con SARAH-3 y 2005-2023. La documentación oficial está en `joint-research-centre.ec.europa.eu` (manual de PVGIS 5).
+- [F13] PVsyst, ayuda en línea: *P50 - P90 evaluations* — <https://www.pvsyst.com/help/project-design/p50-p90-evaluations.html>; *Interannual variability* — <https://www.pvsyst.com/help/meteo-database/compare-meteo-data/annual-variability.html>
+- [F14] JRC, *PVGIS 5 user manual* (documentación oficial) — <https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en>
+- Aviso: `pvgis.com` **no es el sitio del JRC**: no lo menciona, vende suscripciones y describe PVGIS con SARAH-2 y 2005-2020, no con SARAH-3 y 2005-2023. No usarlo como fuente.
+- Copias locales en `Bibliografia/Fuentes/`: `Meteonorm82_ManualTeoria_Meteotest2023.pdf` [F1], `IEAPVPS_ManualBuenasPracticasRecursoSolar_4ed_2024.pdf` [F12] y `NASA_POWER/NASAPOWER_*.pdf` [F8, F9] (páginas web impresas el 17/10/2026; la metodología indica radiación de CERES SYN1deg **Ed. 4.2** desde 2001).
 
 **Datos (descargados el 26/09/2026, en `Datos/Radiacion/`)**
 - `PVsyst_SIT/Tres Cantos_MN82.SIT`, `Tres Cantos_Nasa_1983.SIT`, `Tres Cantos_PVGIS_API_TMY.SIT` — copiados de `C:\Users\Usuario\PVsyst8.1_Data\Sites\` (PVsyst 8.0.19, 30/12/2025)
