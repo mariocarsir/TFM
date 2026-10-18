@@ -377,18 +377,29 @@ que prefiere el manual de buenas prácticas.
 
 | Fuente | T mínima | T máxima | Comentario |
 | --- | --- | --- | --- |
-| AEMET, efemérides (trabajo previo) | −10 °C (20/01/1978) | 40,0 °C (**12/04/1987**) | La fecha de la máxima **es sospechosa**: 40 °C en abril en Madrid no es verosímil. Estación y fecha **no verificadas** |
+| **AEMET, Colmenar Viejo** (valores extremos absolutos, serie de temperatura 1978-2026; consulta de Mario el 17/10/2026, capturas) | **−10,0 °C** (20/01/1978) | **40,0 °C** (**12/08/1987**) | **Verificado.** El trabajo previo tenía mal el mes de la máxima («12/04/1987»; es agosto). Estación a 1.004 m, mientras que el CPD está a 741 m (ver más abajo) |
 | PVGIS / ERA5 horario 2005-2023 (píxel 0,25°) | **−12,4 °C** (17/01/2021, 08:10 UTC; semana posterior a la borrasca Filomena — contexto no verificado con fuente) | 40,2 °C (14/08/2021) | Con irradiancia ≥ 200 W/m² la mínima es −6,9 °C |
 | NASA POWER / MERRA-2 2001-2024 | −12,0 °C | 41,4 °C | Máx./mín. de las series mensuales |
 | TMY de PVGIS | −5,0 °C | 37,9 °C | Un TMY no sirve para extremos |
 
 - Ninguna base de radiación sustituye a una estación para los extremos: un reanálisis de 0,25°
-  suaviza los picos. **Hay que seguir con AEMET**, como pide la guía ERMA (efemérides extremas), pero
-  **actualizando la consulta**: el −10 °C de 1978 es anterior a enero de 2021, y los dos
-  reanálisis ven −12 °C ese mes. Consultar la estación AEMET más cercana (Colmenar Viejo,
-  Madrid-Barajas o Retiro) con datos hasta 2025.
-- **No cambia el diseño previsto**: con −12,4 °C, el Voc del AIKO 475 sube a 41,24 · (1 + 0,0022 ·
-  37,4) ≈ 44,6 V (frente a 44,4 V con −10 °C). Siguen siendo **máx. 24 módulos** en serie con
+  suaviza los picos. **Se usa AEMET**, como pide la guía ERMA (efemérides extremas).
+- **Estación elegida: Colmenar Viejo**, la más cercana para todas las variantes. El mapa de la
+  Comunidad de Madrid de AEMET solo ofrece siete observatorios: Colmenar Viejo, Getafe, Madrid
+  Cuatro Vientos, Madrid Retiro, Madrid Aeropuerto, Puerto de Navacerrada y Torrejón de Ardoz.
+  Coordenadas de la estación: 40° 41′ 46″ N, 3° 45′ 54″ O, **1.004 m**; datos de temperatura
+  1978-2026 (actualizados a 30/09/2026).
+- **Distancias y altitud (cálculo propio):** unos **11,6 km** al CPD (741 m) y unos **8,3 km** a
+  la parcela provisional de V3 (729 m); la estación queda **≈ 260-275 m más alta** que ambos.
+  Con el gradiente estándar de 6,5 K/km (estimación propia, no medida) eso supone ≈ 1,7-1,8 K:
+  la **mínima del CPD sería algo menos fría** que −10 °C (usar −10 °C queda del lado seguro para
+  el Voc máximo), pero la **máxima del CPD podría rondar 41-42 °C** en lugar de 40,0 °C. Esa
+  cifra encaja con los 40,2 °C de ERA5 y los 41,4 °C de NASA POWER de la tabla. Para el límite
+  inferior de la ventana MPPT del inversor conviene dar margen sobre los 40,0 °C de AEMET.
+- El **`DesignTempMin = −10 °C`** del proyecto de PVsyst (heredado del trabajo previo) **queda
+  confirmado**: coincide con la mínima absoluta de Colmenar Viejo.
+- **No cambia el diseño previsto.** Con la mínima de AEMET (−10 °C) el Voc del AIKO 475 es
+  41,24 · (1 + 0,0022 · 35) ≈ 44,4 V; incluso con los −12,4 °C de ERA5 sube solo a ≈ 44,6 V. Siguen siendo **máx. 24 módulos** en serie con
   1.100 V y **33** con 1.500 V (cálculo propio, datos de `comparacion-modulos-fv.md` §5.2).
 - **Viento:** ERA5 da 2,03 m/s de media y 10,8 m/s de máximo horario a 10 m. Sirve para el
   modelo térmico de PVsyst, **no para cargas estructurales** (fase 6: CTE DB SE-AE).
@@ -433,7 +444,7 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 | 1 | ~~Cambiar el sitio del proyecto~~ **Hecho el 26/09** en el proyecto y en VC4 (V1). La **VC5 (V2)** guarda una referencia antigua a Carrasqueira porque no se ha simulado nunca; comprobar al abrirla que usa el meteo del proyecto (§7.1) | Mario en PVsyst | Nada (comprobación) |
 | 2 | Importar **NASA POWER** en PVsyst y sacar el histograma de `Compare weather data` para la figura de la memoria | Mario en PVsyst | Figura del apartado (formato Arcas) |
 | 3 | Acordar con el tutor el método del P90 (recomendación en §7.2: PVsyst con la σ de los 19 años + simulación multianual para la batería). La σ sí se puede sobrescribir en PVsyst (§7.2): sustituir el 3,5 % por defecto por el 2,44 % medido | Mario + tutor | Cap. 6 (P50/P90) y cap. 7 (batería) |
-| 4 | Consultar **AEMET** (observatorios cercanos del mapa de valores extremos absolutos: la tabla se carga con JavaScript y no se puede leer automáticamente; hacen falta capturas de Mario) para Tmín/Tmáx; revisar la fecha del 40,0 °C (12/04/1987) | Mario (capturas) + `investigador-cientifico` | Fase 5 (strings), aunque no cambia el n.º de módulos |
+| 4 | ~~Consultar AEMET~~ **Hecho el 17/10/2026** con las capturas de Mario: Colmenar Viejo, −10,0 °C (20/01/1978) y 40,0 °C (12/**08**/1987). Queda decidir si se da margen a la Tmáx por la diferencia de altitud (§7.3) | Mario | Nada (decisión de margen en la fase 5) |
 | 5 | **V3, aplazado hasta fijar el layout:** crear la variante, el sitio PVGIS, la escena 3D y el sombreado. Las coordenadas del sitio serán las del centroide del layout final: las de `pvgis53_sarah3_MRcalc_V3_Layout1.json` (40,6224 / −3,7476, 729 m) son **provisionales**. Sí se puede avanzar ya con la elección de módulo e inversor | Mario en PVsyst | Simulación de V3 |
 | 6 | Dar de alta como **fuentes citables** (vía `bibliotecario-pdf`): Pfeifroth et al. 2024 (SARAH-3, ESSD), Huld et al. 2018 (TMY PVGIS). **Ya guardados en `Bibliografia/Fuentes/` (17/10/2026):** manual de teoría de Meteonorm 8.2, manual de buenas prácticas **4.ª ed. 2024** y cuatro páginas de NASA POWER en PDF (`NASA_POWER/`: metodología, metodología de radiación solar, validación solar y citas; NASA no publica un manual completo) | `bibliotecario-pdf` | Redacción del apartado (regla 10) |
 | 7 | Incertidumbre de Meteonorm **para Tres Cantos** (la muestra el software Meteonorm, no PVsyst) | Solo si se quiere completar la fila | Nada crítico |
@@ -465,6 +476,7 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 - [F12] M. Sengupta et al. (eds.), *Best Practices Handbook for the Collection and Use of Solar Resource Data for Solar Energy Applications, Fourth Edition*, IEA-PVPS T16-6:2024 (09/2024, 516 págs.) — <https://iea-pvps.org/key-topics/best-practices-handbook-for-the-collection-and-use-of-solar-resource-data-for-solar-energy-applications-fourth-edition/> (§8.3-8.4 TMY y selección de datasets; §11.3 P50/P90)
 - [F13] PVsyst, ayuda en línea: *P50 - P90 evaluations* — <https://www.pvsyst.com/help/project-design/p50-p90-evaluations.html>; *Interannual variability* — <https://www.pvsyst.com/help/meteo-database/compare-meteo-data/annual-variability.html>
 - [F14] JRC, *PVGIS 5 user manual* (documentación oficial) — <https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en>
+- [F15] AEMET, *Valores extremos absolutos* (efemérides extremas), estación Colmenar Viejo, consultado el 17/10/2026 — <https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/efemerides_extremos>. Datos leídos de las capturas de Mario (la tabla se carga con JavaScript)
 - Aviso: `pvgis.com` **no es el sitio del JRC**: no lo menciona, vende suscripciones y describe PVGIS con SARAH-2 y 2005-2020, no con SARAH-3 y 2005-2023. No usarlo como fuente.
 - Copias locales en `Bibliografia/Fuentes/`: `Meteonorm82_ManualTeoria_Meteotest2023.pdf` [F1], `IEAPVPS_ManualBuenasPracticasRecursoSolar_4ed_2024.pdf` [F12] y `NASA_POWER/NASAPOWER_*.pdf` [F8, F9] (páginas web impresas el 17/10/2026; la metodología indica radiación de CERES SYN1deg **Ed. 4.2** desde 2001).
 
