@@ -11,7 +11,7 @@ datos: "Datos/Radiacion/"
 tags: [radiacion, meteo, PVGIS, SARAH-3, Meteonorm, NASA-POWER, TMY, P90, PVsyst, fase-1.3]
 ---
 
-# Selección de la base de datos de radiación solar
+## Selección de la base de datos de radiación solar
 
 > **Regla aplicada.** Todas las cifras de irradiación salen de ficheros guardados en
 > `Datos/Radiacion/` y se recalculan con `Memoria/analisis/scripts/bbdd_radiacion.py`. Los
@@ -85,6 +85,7 @@ contraste** porque es la que usaron Arcas y el trabajo previo, y Mario ya la tie
 (`Tres Cantos_Nasa_1983.SIT`).
 
 **Alternativas valoradas y no incluidas como candidata:**
+
 - **PVGIS-ERA5** (reanálisis, 0,25°): sale en la misma API. Se usa solo como contraste, porque en
   Europa PVGIS da SARAH-3 por defecto y el reanálisis tiene peor resolución y, en general, más
   error en radiación que el satélite (afirmación general **no verificada** con cifra para este
@@ -442,12 +443,14 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 
 ## 10. Fuentes
 
-**Criterios y formato**
+### Criterios y formato
+
 - M. Arcas, TFM (2024), apartado 3.4 — `Documentacion de apoyo/Ejemplos TFM/TFM_M_A.pdf`; resumen en `conocimiento fotovoltaico/Referencia/autoconsumo-industrial-san-martin-pyl.md`
 - J. Amador, *GUIA_PLANTILLA Estudio Autoconsumo FV ERMA20.pptx*, diap. 8-9 — `Documentacion de apoyo/Trabajo Autoconsumo CPD/`
 - La diap. 8 cita el manual NREL/TP-5D00-63112 (2015). Está superado por la 2.ª edición (2017), la 3.ª (2021) y la **4.ª (IEA-PVPS T16-6:2024, 09/2024)**; esta última se ha consultado completa el 17/10/2026 [F12]
 
-**Documentación técnica de las bases**
+### Documentación técnica de las bases
+
 - [F1] Meteotest, *Meteonorm Handbook part II: Theory, v8.2* (07/2023), §7.2 y §8.3 — <https://mn8.meteonorm.com/assets/downloads/mn82_theory.pdf>
 - [F2] Meteotest, *Meteonorm v8.2 Software and Handbook part I* — <https://mn8.meteonorm.com/assets/downloads/mn82_software.pdf>
 - [F4] JRC, *PVGIS 5.3 release notes* — <https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/pvgis-releases/pvgis-53_en>
@@ -466,6 +469,7 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 - Copias locales en `Bibliografia/Fuentes/`: `Meteonorm82_ManualTeoria_Meteotest2023.pdf` [F1], `IEAPVPS_ManualBuenasPracticasRecursoSolar_4ed_2024.pdf` [F12] y `NASA_POWER/NASAPOWER_*.pdf` [F8, F9] (páginas web impresas el 17/10/2026; la metodología indica radiación de CERES SYN1deg **Ed. 4.2** desde 2001).
 
 **Datos (descargados el 26/09/2026, en `Datos/Radiacion/`)**
+
 - `PVsyst_SIT/Tres Cantos_MN82.SIT`, `Tres Cantos_Nasa_1983.SIT`, `Tres Cantos_PVGIS_API_TMY.SIT` — copiados de `C:\Users\Usuario\PVsyst8.1_Data\Sites\` (PVsyst 8.0.19, 30/12/2025)
 - `pvgis53_tmy_default.json` — TMY SARAH-3 + ERA5 2005-2023 (con horizonte; sin horizonte la GHI del TMY es idéntica)
 - `pvgis53_sarah3_MRcalc_2005-2023.json`, `pvgis53_sarah3_MRcalc_sinhorizonte.json`, `pvgis53_era5_MRcalc_2005-2023.json`, `pvgis53_sarah3_MRcalc_V3_Layout1.json`
@@ -473,7 +477,8 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 - `pvgis53_pvcalc_optimo*.json`, `pvgis53_horizonte.json`
 - `nasa_power_climatology.json` (2001-2020) y `nasa_power_monthly_2001-2024.json`
 
-**Documentos internos**
+### Documentos internos
+
 - `conocimiento fotovoltaico/Referencia/trabajo-previo-modulo6-cpd.md` §1.1 y §1.3
 - `conocimiento fotovoltaico/Referencia/instalacion-fotovoltaica-centro-logistico-mad9.md` (comparativa de MAD9)
 - `conocimiento fotovoltaico/Referencia/guia-diseno-pvsyst.md` §2 (sitio de Portugal)
