@@ -394,8 +394,9 @@ que prefiere el manual de buenas prácticas.
   Con el gradiente estándar de 6,5 K/km (estimación propia, no medida) eso supone ≈ 1,7-1,8 K:
   la **mínima del CPD sería algo menos fría** que −10 °C (usar −10 °C queda del lado seguro para
   el Voc máximo), pero la **máxima del CPD podría rondar 41-42 °C** en lugar de 40,0 °C. Esa
-  cifra encaja con los 40,2 °C de ERA5 y los 41,4 °C de NASA POWER de la tabla. Para el límite
-  inferior de la ventana MPPT del inversor conviene dar margen sobre los 40,0 °C de AEMET.
+  cifra encaja con los 40,2 °C de ERA5 y los 41,4 °C de NASA POWER de la tabla. **Decisión de
+  Mario (18/10/2026): se usan los datos de la estación tal cual (−10,0 °C y 40,0 °C), sin margen
+  por altitud.** El efecto de altitud queda aquí solo como nota informativa.
 - El **`DesignTempMin = −10 °C`** del proyecto de PVsyst (heredado del trabajo previo) **queda
   confirmado**: coincide con la mínima absoluta de Colmenar Viejo.
 - **No cambia el diseño previsto.** Con la mínima de AEMET (−10 °C) el Voc del AIKO 475 es
@@ -444,7 +445,7 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 | 1 | ~~Cambiar el sitio del proyecto~~ **Hecho el 26/09** en el proyecto y en VC4 (V1). La **VC5 (V2)** guarda una referencia antigua a Carrasqueira porque no se ha simulado nunca; comprobar al abrirla que usa el meteo del proyecto (§7.1) | Mario en PVsyst | Nada (comprobación) |
 | 2 | Importar **NASA POWER** en PVsyst y sacar el histograma de `Compare weather data` para la figura de la memoria | Mario en PVsyst | Figura del apartado (formato Arcas) |
 | 3 | Acordar con el tutor el método del P90 (recomendación en §7.2: PVsyst con la σ de los 19 años + simulación multianual para la batería). La σ sí se puede sobrescribir en PVsyst (§7.2): sustituir el 3,5 % por defecto por el 2,44 % medido | Mario + tutor | Cap. 6 (P50/P90) y cap. 7 (batería) |
-| 4 | ~~Consultar AEMET~~ **Hecho el 17/10/2026** con las capturas de Mario: Colmenar Viejo, −10,0 °C (20/01/1978) y 40,0 °C (12/**08**/1987). Queda decidir si se da margen a la Tmáx por la diferencia de altitud (§7.3) | Mario | Nada (decisión de margen en la fase 5) |
+| 4 | ~~Consultar AEMET~~ **Hecho el 17/10/2026** con las capturas de Mario: Colmenar Viejo, −10,0 °C (20/01/1978) y 40,0 °C (12/**08**/1987). Margen por altitud: **descartado por Mario (18/10/2026)**, se usan los datos de la estación tal cual (§7.3) | Mario | Nada |
 | 5 | **V3, aplazado hasta fijar el layout:** crear la variante, el sitio PVGIS, la escena 3D y el sombreado. Las coordenadas del sitio serán las del centroide del layout final: las de `pvgis53_sarah3_MRcalc_V3_Layout1.json` (40,6224 / −3,7476, 729 m) son **provisionales**. Sí se puede avanzar ya con la elección de módulo e inversor | Mario en PVsyst | Simulación de V3 |
 | 6 | Dar de alta como **fuentes citables** (vía `bibliotecario-pdf`): Pfeifroth et al. 2024 (SARAH-3, ESSD), Huld et al. 2018 (TMY PVGIS). **Ya guardados en `Bibliografia/Fuentes/` (17/10/2026):** manual de teoría de Meteonorm 8.2, manual de buenas prácticas **4.ª ed. 2024** y cuatro páginas de NASA POWER en PDF (`NASA_POWER/`: metodología, metodología de radiación solar, validación solar y citas; NASA no publica un manual completo) | `bibliotecario-pdf` | Redacción del apartado (regla 10) |
 | 7 | Incertidumbre de Meteonorm **para Tres Cantos** (la muestra el software Meteonorm, no PVsyst) | Solo si se quiere completar la fila | Nada crítico |
