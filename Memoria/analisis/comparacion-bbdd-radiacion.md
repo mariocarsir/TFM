@@ -450,6 +450,7 @@ Mario ya tiene creados, con PVsyst 8.0.19 (30/12/2025), en `C:\Users\Usuario\PVs
 | 6 | Dar de alta como **fuentes citables** (vía `bibliotecario-pdf`): Pfeifroth et al. 2024 (SARAH-3, ESSD), Huld et al. 2018 (TMY PVGIS). **Ya guardados en `Bibliografia/Fuentes/` (17/10/2026):** manual de teoría de Meteonorm 8.2, manual de buenas prácticas **4.ª ed. 2024** y cuatro páginas de NASA POWER en PDF (`NASA_POWER/`: metodología, metodología de radiación solar, validación solar y citas; NASA no publica un manual completo) | `bibliotecario-pdf` | Redacción del apartado (regla 10) |
 | 7 | Incertidumbre de Meteonorm **para Tres Cantos** (la muestra el software Meteonorm, no PVsyst) | Solo si se quiere completar la fila | Nada crítico |
 | 8 | Origen de «Sat = 28 %» y de `YrToYrVar = 4,417 %` en la documentación de PVsyst | `piloto-pvsyst` | Nada crítico |
+| 9 | **Resúmenes hechos el 18/10/2026** (`Bibliografia/Resumenes/`: `Meteotest_2023.md`, `IEAPVPS_2024.md` solo caps. 8, 10 y 11, `NASAPOWER_2026.md`). Antes de pasarlos a `biblio.bib`: añadir la **URL de NASA POWER** (los PDF no la traen), verificar que Meteotest edita en **«Bern, Switzerland»** (inferencia del agente) y recordar que la fórmula del P90 no sale del manual IEA PVPS (se toma del manual de PVsyst) | Mario / `bibliotecario-pdf` | Entrada en `biblio.bib` |
 
 ---
 
