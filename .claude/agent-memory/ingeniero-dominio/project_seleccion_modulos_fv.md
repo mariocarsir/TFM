@@ -1,15 +1,20 @@
 ---
 name: project-seleccion-modulos-fv
-description: "Propuesta 22/09/2026 (pendiente de validar por Mario): V1a Onyx c-Si 35 % 182 Wp; V1b/V2/V3 AIKO Neostar 2P 475 W (reserva LONGi LR7-54HTH-465M). REC del M6 NO confirmado"
+description: "Selección vigente de módulo por variante = apartado 6.1.1 de la memoria (12/10/2026): V1a Solarwatt Vision 36M glass; V1b AIKO Neostar 2P+ 475; V2 Jinko Tiger Neo 525; V3 Trina Vertex N 620. El análisis del 27/09 está SUPERADO"
 metadata:
   type: project
 ---
 
-Comparativa 3+3 en `Memoria/analisis/comparacion-modulos-fv.md` (método Arcas 4.3 + diap. 15-17 ERMA).
+Documento vigente: **`Memoria/Capitulos/capitulo06.tex`, apartado 6.1.1** (integrado en `master` el 12/10/2026).
+Los análisis `Memoria/analisis/seleccion-modulos-por-variante.md` (27/09) y `comparacion-modulos-fv.md`
+(22/09) están SUPERADOS: no usar sus elecciones, puntuaciones ni potencias como fuente.
 
-- **V1a:** Onyx c-Si transparencia 35 %, 129,6 Wp/m² → 330 uds ≈ 60,1 kWp sobre 463,1 m². Polysolar PS-MC-ST (199 Wp/m², DIBt) gana por puntos pero solo publica 10 % de transparencia → no cumple la función del lucernario. PAN a crear a mano; pedir a Onyx Voc/Vmp con 3 cifras y g.
-- **V1b/V2/V3:** AIKO 475 W (23,8 %, 1500 V) 19 pts, LONGi 17, REC 13. REC cae por 1000 V (malo para V3), 2 % LID año 1, menor eficiencia.
-- ~377 kWp V1b (794 uds) y ~758 kWp V2 (1.597 uds), sin ajustar a strings.
+- **V1a:** Solarwatt Vision 36M glass (190 Wp, ~420 vidrios, 79,8 kWp por área, provisional). Reserva Onyx GL.03.
+- **V1b:** AIKO Neostar 2P+ 475 vidrio-vidrio, 794 uds ≈ 377,1 kWp (por área, provisional). Reserva Jinko.
+- **V2:** Jinko Tiger Neo 54HL4M-BDV 525, ≈ 751,3 kWp. Reserva Trina Vertex S+ 440 (empate técnico, gana el Jinko por potencia).
+- **V3:** Trina Vertex N TSM-620NEG19RC.20. Reserva JA JAM66D45-630/LB.
+- Método: ocho ejes enteros 1-3, tabla de importancias por variante, sin pesos ni suma de puntos.
+- Aprovechable del análisis viejo: la poliurea/PU líquido condiciona la ESTRUCTURA lastrada (almohadilla/geotextil), no el módulo; vía de marquesina propuesta: perfiles-canalón estanca sin chapa; hallazgo lateral DMEGC Greenhouse (V1a), sin abrir.
 
-**Why:** el módulo se elige antes que el inversor; Isc 14,35 A del AIKO invalida el reparto de strings del Huawei hecho con REC (8,6 A).
-**How to apply:** si Mario valida, recalcular strings, excedentes de V2 y disposición 3D con 1757×1134 mm. Si prima bancabilidad en V3 → LONGi. Desviación frente al M6 que corrigió el tutor: decirlo en la memoria. Relacionado: [[project-superficies-3d-variantes]].
+**Why:** Mario (12/10/2026) fijó las elecciones en el 6.1.1 tras revisar el borrador; el 27/09 era solo una propuesta.
+**How to apply:** los strings por inversor de V1b, V2 y V3 deben recalcularse con estos módulos (Tmín −10 °C, correcta según Mario). Relacionado: [[project-superficies-3d-variantes]].

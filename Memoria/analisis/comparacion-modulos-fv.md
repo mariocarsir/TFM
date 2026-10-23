@@ -11,6 +11,13 @@ tags: [modulo-fv, seleccion, BIPV, lucernario, V1a, V1b, V2, V3, PVsyst, ranking
 
 # Selección del módulo fotovoltaico
 
+> **SUPERADO el 12/10/2026 por el apartado 6.1.1 de la memoria (`Memoria/Capitulos/capitulo06.tex`);
+> antes, el 27/09/2026, lo había superado `Memoria/analisis/seleccion-modulos-por-variante.md`, que a
+> su vez está superado.** La
+> elección pasa a ser independiente por variante (V1a, V1b, V2, V3), cada una con sus criterios. La
+> categoría A (V1a) se confirma sin cambios; la categoría B deja de tener módulo único. Este
+> documento se conserva porque contiene las fichas, rankings y fuentes que el nuevo reutiliza.
+
 > **Regla aplicada.** Toda cifra de ficha técnica lleva su fuente (URL o ruta local, al final
 > en §7). Lo que no se ha podido verificar figura como **no verificado**. Ningún hueco se ha
 > rellenado con memoria del modelo. Las puntuaciones son cálculo propio con el método de
@@ -110,6 +117,10 @@ queda descartada por aritmética (§3.3).
 ## 3. Categoría A — V1a, lucernario horizontal (BIPV)
 
 ### 3.1 Tabla comparativa
+
+> **ACTUALIZADO el 03/10/2026:** la columna de Onyx de esta tabla queda sustituida por el modelo
+> GL.03 de la ficha real aportada por Mario (`Datos/Fichas Técnicas/Onyx Solar.pdf`). Ver la
+> nota de §2 de `seleccion-modulos-por-variante.md`.
 
 | Característica | **Onyx Solar c-Si** (35 %) | **Polysolar PS-MC-ST-60** | **AGC SunEwat Vision** |
 | --- | --- | --- | --- |
