@@ -670,7 +670,7 @@ el informe de PVsyst, **verificado** reproduciendo las cifras del baseline:
 | --- | --- | --- |
 | Informe completo | `Report` → exportar PDF | `Datos/PVsyst/VC1_V1_Cubierta_Report.pdf` |
 | Resultados horarios | `Hourly results` → CSV (marcar `E_Solar`, `E_User`, `EFrGrid`, `EArray`, `GlobInc`) | `Datos/PVsyst/VC1_V1_Cubierta_horario.csv` |
-| Captura de la pantalla de sistema | — | `conocimiento fotovoltaico/Capturas/AAAA-MM-DD_HHMM.png` |
+| Captura de la pantalla de sistema | — | `conocimiento fotovoltaico/Capturas/` (nombre a elección de Mario) |
 
 > **El CSV horario no es opcional.** Es la entrada del modelo económico en Excel (VAN, TIR, LCOE)
 > y del modelo de gestión de batería del capítulo 7. Expórtalo siempre, aunque la variante no

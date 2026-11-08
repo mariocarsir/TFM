@@ -43,7 +43,7 @@ La estructura es la que Mario ya tenía montada, sin renombrar a convención num
 | `Plantillas/` | Portada oficial, plantilla de presentación/defensa, resumen TFM. |
 | `Imagenes/` | Logos y figuras del documento. |
 | `Documentacion de apoyo/` | TFM de referencia, apuntes de las asignaturas, TFG propio de Mario. |
-| `conocimiento fotovoltaico/` | Base de conocimiento de `piloto-pvsyst`: `Manuales PVsyst/` (14 manuales oficiales v6/v7/v8), `Referencia/` (datasheets, notas técnicas, guía de diseño generada, resúmenes de apuntes/presentaciones/vídeos/TFMs no-citables generados por `bibliotecario-pdf` vía skill `resumen-tecnico`) y `Capturas/` (pantallazos de trabajo, formato `AAAA-MM-DD_HHMM.png`). |
+| `conocimiento fotovoltaico/` | Base de conocimiento de `piloto-pvsyst`: `Manuales PVsyst/` (14 manuales oficiales v6/v7/v8), `Referencia/` (datasheets, notas técnicas, guía de diseño generada, resúmenes de apuntes/presentaciones/vídeos/TFMs no-citables generados por `bibliotecario-pdf` vía skill `resumen-tecnico`) y `Capturas/` (pantallazos de trabajo; los nombra Mario). |
 | `Auditorias/` | Informes de auditoría del meta-flujo y `registro.md` con el estado de cada hallazgo. |
 | `.claude/agents/` | Agentes especializados (tabla abajo). |
 
